@@ -2,11 +2,17 @@
 
 
 
-$sql = "SELECT * FROM table_menu WHERE menu_status = 'on' ORDER BY menu_id ASC LIMIT 1";
-$res = $conn->query($sql);
+$id = $_GET['id'] ?? '';
+
+if($id == ''){
+    $sql = "SELECT * FROM table_menu WHERE menu_status = 'on' ORDER BY menu_id ASC LIMIT 1";
+    $res = $conn->query($sql);
+}else{
+    $sql = "SELECT * FROM table_menu WHERE menu_id = ? AND menu_status = 'on'";
+    $res = $conn->prepare($sql);
+    $res->execute([$id]);
+}
 $row = $res->fetch();
-
-
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +28,8 @@ $row = $res->fetch();
             border: 1px solid rgb(250, 249, 249);
             box-shadow: 0px 4px 10px rgb(121, 121, 121);
         }
-        .sidebar a:hover {
+        .sidebar a:hover,
+        .sidebar a.active {
             background-color: #dbdbdb;
         }
     </style>
@@ -59,7 +66,11 @@ $row = $res->fetch();
             while($arr = $res->fetch()) : ?>
 
 
-            <a href="<?php echo $arr['link']; ?>" target = "content"class="d-block text-decoration-none p-3 mb-2 rounded-4" style="color: #030303"><?php echo $arr['menu_name']; ?></a>
+            <a href="index_admin.php?id=<?php echo $arr['menu_id']; ?>" 
+            class="d-block text-decoration-none p-3 mb-2 rounded-4 <?php echo ($row && $row['menu_id'] == $arr['menu_id']) ? 'active' : '';?>" 
+            style="color: #030303">
+
+            <?php echo htmlspecialchars($arr['menu_name']); ?></a>
              
             
 
@@ -68,10 +79,7 @@ $row = $res->fetch();
 
         <main class="flex-grow-1 bg-white overflow-hidden rounded-4" style="min-width: 0;">
 
-            <iframe 
-            src="<?php echo $row['link']; ?>" 
-            class="d-block w-100 h-100 border-0" 
-            name="content">
+            <iframe src="<?php echo $row['link']; ?>" class="d-block w-100 h-100 border-0">
             </iframe>
 
         </main>
