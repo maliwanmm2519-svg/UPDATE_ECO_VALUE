@@ -1,7 +1,6 @@
 <?php include("config.php");
 
 
-
 $id = $_GET['id'] ?? '';
 
 if($id == ''){
@@ -13,6 +12,7 @@ if($id == ''){
     $res->execute([$id]);
 }
 $row = $res->fetch();
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -20,25 +20,24 @@ $row = $res->fetch();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">   
+    <link rel="stylesheet" href="bootstrap/css/bootstrap.min.css">
     <style>
         .glass{
-            background: rgb(250, 249, 249);
+            background: rgb(250, 248, 248);
             backdrop-filter: blur(20px);
-            border: 1px solid rgb(250, 249, 249);
-            box-shadow: 0px 4px 10px rgb(121, 121, 121);
+            border: 1px solid rgb(250, 248, 248);
+            box-shadow: 0 3px 10px rgb(131, 131, 131);
         }
-        .sidebar a:hover,
-        .sidebar a.active {
-            background-color: #dbdbdb;
+        .sidebar a:hover,.sidebar a.active{
+            background-color: #d3d3d3;
         }
     </style>
 </head>
-<body class="d-flex flex-column vh-100 w-100 m-0 p-2 overflow-hidden" style="background: linear-gradient(135deg, #f8f2f2, #f0ecec, #fcefef);">
-    
-    <header class="glass d-flex justify-content-between align-items-center px-3 flex-shrink-0 rounded-4 mb-3" style="min-height: 65px">
+<body class="d-flex flex-column vh-100 w-100 m-0 p-2 overflow-hidden" style="background: linear-gradient(135deg, #f3f3f3, #f7f1f1, #f7efef">
 
-        <h2 class="m-0">ECO VALUE</h2>
+    <header class="glass d-flex justify-content-between align-items-center px-3 flex-shrink-0 rounded-4 mb-3" style="height: 65px;">
+
+        <h2 class="m-0s">ECO VALUE</h2>
 
         <div class="d-flex align-items-center gap-3">
 
@@ -59,27 +58,26 @@ $row = $res->fetch();
                 <h6 class="fw-bold">WORKSPACE</h6>
             </center>
             <hr>
-            
-            <?php
+
+            <?php 
             $sql = "SELECT * FROM table_menu WHERE menu_status = 'on' ORDER BY menu_id ASC";
             $res = $conn->query($sql);
             while($arr = $res->fetch()) : ?>
 
+            <a href="index_admin.php?id=<?php echo $arr['menu_id']?>" 
+            class="d-block p-3 text-decoration-none mb-2 rounded-4 <?php echo ($row && $row['menu_id'] == $arr['menu_id']) ? 'active' : '';?>" 
+            style="color: #000000;"> 
+            <?php echo $arr['menu_name'];?>
+            </a>
 
-            <a href="index_admin.php?id=<?php echo $arr['menu_id']; ?>" 
-            class="d-block text-decoration-none p-3 mb-2 rounded-4 <?php echo ($row && $row['menu_id'] == $arr['menu_id']) ? 'active' : '';?>" 
-            style="color: #030303">
-
-            <?php echo htmlspecialchars($arr['menu_name']); ?></a>
-             
-            
-
-             <?php endwhile ;?> 
+            <?php endwhile;?>
         </aside>
 
-        <main class="flex-grow-1 bg-white overflow-hidden rounded-4" style="min-width: 0;">
+         <main class="flex-grow-1 bg-light rounded-4 overflow-hidden" style="min-width: 0;">
 
-            <iframe src="<?php echo $row['link']; ?>" class="d-block w-100 h-100 border-0">
+            <iframe 
+            src="<?php echo $row['menu_link']; ?>"
+            class="d-block w-100 h-100 border-0">
             </iframe>
 
         </main>
@@ -87,5 +85,4 @@ $row = $res->fetch();
     </div>
 
 </body>
-
 </html>
